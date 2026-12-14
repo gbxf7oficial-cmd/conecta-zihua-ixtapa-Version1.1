@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b2c">
+
+  <title>Menú y pedidos | Conecta Zihua & Ixtapa</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="restaurante.js" defer></script>
+</head>
+
+<body class="store-page restaurant-page">
+
+  <!-- ENCABEZADO DEL RESTAURANTE -->
+  <header class="store-hero restaurant-hero">
+
+    <img
+      id="storeImage"
+      src="https://placehold.co/1400x500/071b2c/ffffff?text=Conecta+Zihua"
+      alt="Portada del restaurante"
+    >
+
+    <div class="container store-hero__content">
+
+      <a href="index.html#directorio" class="back-link">
+        ← Volver al directorio
+      </a>
+
+      <div class="restaurant-hero__badges">
+        <span id="storeCategory" class="hero-tag">
+          Comida
+        </span>
+        <span id="storeMenuCount" class="hero-tag hero-tag--subtle">
+          Menú local
+        </span>
+      </div>
+
+      <h1 id="storeTitle">
+        Cargando restaurante...
+      </h1>
+
+      <p id="storeLocation"></p>
+
+    </div>
+
+  </header>
+
+  <main class="container store-layout">
+
+    <!-- COLUMNA PRINCIPAL -->
+    <div class="store-main-column">
+
+      <!-- INFORMACIÓN DEL RESTAURANTE -->
+      <section class="box-card restaurant-info-card">
+
+        <span class="eyebrow">
+          RESTAURANTE LOCAL
+        </span>
+
+        <h2>Acerca del lugar</h2>
+
+        <p id="storeDescription" class="store-description">
+          Cargando información...
+        </p>
+
+        <div class="restaurant-actions-row">
+          <a
+            id="storeMapBtn"
+            class="contact-button map-button"
+            href="https://www.google.com/maps"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ver ubicación en Maps ↗
+          </a>
+
+          <a href="#menuContainer" class="restaurant-jump-link">
+            Ir al menú ↓
+          </a>
+        </div>
+
+      </section>
+
+      <!-- MENÚ INTERACTIVO -->
+      <section class="box-card">
+
+        <div class="restaurant-menu-header">
+          <div>
+            <span class="eyebrow">
+              CARTA Y PERSONALIZACIÓN
+            </span>
+
+            <h2>Menú</h2>
+          </div>
+
+          <span id="menuItemsBadge" class="restaurant-count-pill">
+            0 platillos
+          </span>
+        </div>
+
+        <div
+          id="menuFilterBar"
+          class="restaurant-filter-bar"
+          aria-label="Filtrar platillos del menú"
+        >
+          <button
+            type="button"
+            class="restaurant-chip is-active"
+            data-menu-filter="todos"
+          >
+            Todos
+          </button>
+          <button
+            type="button"
+            class="restaurant-chip"
+            data-menu-filter="fijos"
+          >
+            Precio fijo
+          </button>
+          <button
+            type="button"
+            class="restaurant-chip"
+            data-menu-filter="personalizables"
+          >
+            Paquetes y a tu gusto
+          </button>
+        </div>
+
+        <div id="menuContainer">
+          <p>Cargando menú...</p>
+        </div>
+
+      </section>
+
+      <!-- RESEÑAS -->
+      <section class="box-card">
+
+        <span class="eyebrow">
+          OPINIONES
+        </span>
+
+        <h2>Reseñas</h2>
+
+        <div id="reviewsContainer">
+          <p class="empty-reviews">
+            Aún no hay reseñas publicadas.
+          </p>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- COLUMNA LATERAL: CARRITO Y PEDIDO -->
+    <aside class="store-sidebar">
+
+      <section class="box-card cart-card">
+
+        <div class="restaurant-cart-top">
+          <div>
+            <span class="eyebrow">
+              TU COMANDA
+            </span>
+
+            <h2>Carrito</h2>
+          </div>
+
+          <span id="cartCountBadge" class="restaurant-count-pill">
+            0 artículos
+          </span>
+        </div>
+
+        <div id="cartList" aria-live="polite">
+          <p class="empty-cart">
+            Aún no agregas productos.
+          </p>
+        </div>
+
+        <div class="cart-total-row">
+
+          <strong>Total estimado</strong>
+
+          <strong id="cartTotal">
+            $0.00 MXN
+          </strong>
+
+        </div>
+
+        <p
+          id="cartPendingNotice"
+          class="menu-description price-notice"
+          hidden
+        ></p>
+
+      </section>
+
+      <section class="box-card">
+
+        <span class="eyebrow">
+          CONFIRMAR POR WHATSAPP
+        </span>
+
+        <h2>Tus datos</h2>
+
+        <form id="orderForm" novalidate>
+
+          <div class="form-group">
+            <label for="customerName">
+              Nombre
+            </label>
+            <input
+              id="customerName"
+              name="name"
+              type="text"
+              autocomplete="name"
+              maxlength="80"
+              placeholder="Ej. Carlos Ramírez"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="customerPhone">
+              Tu teléfono
+            </label>
+            <input
+              id="customerPhone"
+              name="phone"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              maxlength="20"
+              placeholder="Ej. 755 123 4567"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="deliveryType">
+              ¿Cómo recibirás tu pedido?
+            </label>
+            <select
+              id="deliveryType"
+              name="delivery"
+              required
+            >
+              <option value="A domicilio">
+                A domicilio
+              </option>
+              <option value="Paso a recoger">
+                Paso a recoger
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group" id="addressGroup">
+            <label for="customerAddress">
+              Dirección de entrega
+            </label>
+            <input
+              id="customerAddress"
+              name="address"
+              type="text"
+              autocomplete="street-address"
+              maxlength="180"
+              placeholder="Calle, colonia o referencia en Zihuatanejo"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="orderNotes">
+              Notas de preparación (opcional)
+            </label>
+            <textarea
+              id="orderNotes"
+              name="notes"
+              maxlength="240"
+              placeholder="Ej. Sin cebolla, salsa aparte, bien dorada..."
+            ></textarea>
+          </div>
+
+          <button class="send-wa-btn" type="submit">
+            Enviar pedido por WhatsApp ↗
+          </button>
+
+          <p class="order-note">
+            El pedido se enviará al WhatsApp del restaurante.
+            El envío no confirma disponibilidad ni pago.
+          </p>
+
+        </form>
+
+        <p
+          id="storeMessage"
+          class="store-message"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+      </section>
+
+    </aside>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <div class="container footer-content">
+
+      <div>
+
+        <a href="index.html" class="brand footer-brand">
+
+          <span class="brand-icon">C</span>
+
+          <span>
+            Conecta <strong>Zihua</strong>
+          </span>
+
+        </a>
+
+        <p>
+          Conectando personas y negocios locales.
+        </p>
+
+      </div>
+
+      <div class="footer-right">
+
+        <span>
+          Zihuatanejo & Ixtapa, Guerrero
+        </span>
+
+        <a href="legal.html">
+          Información legal
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>

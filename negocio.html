@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b2c">
+
+  <title>Detalle del negocio | Conecta Zihua & Ixtapa</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="negocio.js" defer></script>
+</head>
+
+<body class="store-page">
+
+  <!-- PORTADA DEL NEGOCIO -->
+  <header class="store-hero">
+
+    <img
+      id="storeImage"
+      src="https://placehold.co/1400x500/071b2c/ffffff?text=Conecta+Zihua"
+      alt="Portada del negocio"
+    >
+
+    <div class="container store-hero__content">
+
+      <a href="index.html" class="back-link">
+        ← Volver al directorio
+      </a>
+
+      <span id="storeCategory" class="hero-tag">
+        Categoría
+      </span>
+
+      <h1 id="storeTitle">
+        Cargando negocio...
+      </h1>
+
+      <p id="storeLocation"></p>
+
+    </div>
+
+  </header>
+
+  <main class="container store-layout">
+
+    <!-- COLUMNA PRINCIPAL -->
+    <div class="store-main-column">
+
+      <!-- INFORMACIÓN -->
+      <section class="box-card">
+
+        <span class="eyebrow">
+          CONOCE EL NEGOCIO
+        </span>
+
+        <h2>Acerca de</h2>
+
+        <p id="storeDescription" class="store-description">
+          Cargando información...
+        </p>
+
+        <a
+          id="storeMapBtn"
+          class="contact-button map-button"
+          href="https://www.google.com/maps"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Ver ubicación en Maps ↗
+        </a>
+
+      </section>
+
+      <!-- MENÚ -->
+      <section class="box-card">
+
+        <span class="eyebrow">
+          PRODUCTOS Y SERVICIOS
+        </span>
+
+        <h2>Menú</h2>
+
+        <div id="menuContainer">
+          <p>Cargando menú...</p>
+        </div>
+
+      </section>
+
+      <!-- RESEÑAS -->
+      <section class="box-card">
+
+        <span class="eyebrow">
+          OPINIONES
+        </span>
+
+        <h2>Reseñas</h2>
+
+        <div id="reviewsContainer">
+          <p class="empty-reviews">
+            Aún no hay reseñas publicadas.
+          </p>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- COLUMNA LATERAL -->
+    <aside class="store-sidebar">
+
+      <!-- CARRITO -->
+      <section class="box-card cart-card">
+
+        <span class="eyebrow">
+          TU PEDIDO
+        </span>
+
+        <h2>Carrito</h2>
+
+        <div id="cartList" aria-live="polite">
+          <p class="empty-cart">
+            Aún no agregas productos.
+          </p>
+        </div>
+
+        <div class="cart-total-row">
+
+          <strong>Total estimado</strong>
+
+          <strong id="cartTotal">
+            $0.00 MXN
+          </strong>
+
+        </div>
+
+      </section>
+
+      <!-- FORMULARIO -->
+      <section class="box-card">
+
+        <span class="eyebrow">
+          FINALIZAR PEDIDO
+        </span>
+
+        <h2>Tus datos</h2>
+
+        <form id="orderForm">
+
+          <div class="form-group">
+
+            <label for="customerName">
+              Nombre
+            </label>
+
+            <input
+              id="customerName"
+              name="name"
+              type="text"
+              autocomplete="name"
+              maxlength="80"
+              required
+            >
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="customerPhone">
+              Tu teléfono
+            </label>
+
+            <input
+              id="customerPhone"
+              name="phone"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              maxlength="20"
+              required
+            >
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="deliveryType">
+              ¿Cómo recibirás tu pedido?
+            </label>
+
+            <select
+              id="deliveryType"
+              name="delivery"
+              required
+            >
+
+              <option value="A domicilio">
+                A domicilio
+              </option>
+
+              <option value="Paso a recoger">
+                Paso a recoger
+              </option>
+
+            </select>
+
+          </div>
+
+          <div class="form-group" id="addressGroup">
+
+            <label for="customerAddress">
+              Dirección de entrega
+            </label>
+
+            <input
+              id="customerAddress"
+              name="address"
+              type="text"
+              autocomplete="street-address"
+              maxlength="180"
+              required
+            >
+
+          </div>
+
+          <button class="send-wa-btn" type="submit">
+            Enviar pedido por WhatsApp ↗
+          </button>
+
+          <p class="order-note">
+            El pedido se enviará al WhatsApp del negocio.
+            El envío no confirma disponibilidad ni pago.
+          </p>
+
+        </form>
+
+        <p
+          id="storeMessage"
+          class="store-message"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+      </section>
+
+    </aside>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <div class="container footer-content">
+
+      <div>
+
+        <a href="index.html" class="brand footer-brand">
+
+          <span class="brand-icon">C</span>
+
+          <span>
+            Conecta <strong>Zihua</strong>
+          </span>
+
+        </a>
+
+        <p>
+          Conectando personas y negocios locales.
+        </p>
+
+      </div>
+
+      <div class="footer-right">
+
+        <span>
+          Zihuatanejo & Ixtapa, Guerrero
+        </span>
+
+        <a href="legal.html">
+          Información legal
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>

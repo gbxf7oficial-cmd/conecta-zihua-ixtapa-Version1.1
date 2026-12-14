@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b2c">
+
+  <title>Conecta Zihua & Ixtapa | Servicios locales</title>
+
+  <meta
+    name="description"
+    content="Encuentra servicios, experiencias y negocios locales en Zihuatanejo e Ixtapa. Contacta directamente por WhatsApp."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- IMPORTANTE: primero se carga el catálogo -->
+  <script src="negocios/catalogo.js" defer></script>
+
+  <!-- Después se carga el sistema principal -->
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+
+  <!-- =====================================
+       CARGA INICIAL
+  ====================================== -->
+
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-logo">C<span>+</span></div>
+    <p>Conectando Zihua e Ixtapa...</p>
+  </div>
+
+  <!-- =====================================
+       ENCABEZADO
+  ====================================== -->
+
+  <header class="site-header">
+
+    <div class="container navbar">
+
+      <a href="#" class="brand">
+        <span class="brand-icon">C</span>
+        <span>Conecta <strong>Zihua</strong></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#directorio">Directorio</a>
+        <a href="#como-funciona">Cómo funciona</a>
+      </nav>
+
+      <a href="#anunciar" class="nav-button">
+        Anuncia tu negocio <span>↗</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        type="button"
+      >
+        ☰
+      </button>
+
+    </div>
+
+  </header>
+
+  <!-- =====================================
+       CONTENIDO PRINCIPAL
+  ====================================== -->
+
+  <main>
+
+    <!-- =====================================
+         HERO
+    ====================================== -->
+
+    <section class="hero" id="inicio">
+
+      <div class="hero-overlay"></div>
+
+      <div class="container hero-content">
+
+        <span class="hero-tag reveal">
+          <span class="live-dot"></span>
+          DIRECTORIO LOCAL
+        </span>
+
+        <h1 class="hero-title">
+          Todo lo que necesitas<br>
+          en <span>Zihua & Ixtapa.</span>
+        </h1>
+
+        <p class="hero-description">
+          Descubre servicios, negocios y experiencias locales.
+          Encuentra lo que buscas y conecta directamente con quien lo ofrece.
+        </p>
+
+        <div class="hero-actions">
+
+          <a href="#directorio" class="primary-button">
+            Explorar servicios <span>→</span>
+          </a>
+
+          <a href="#anunciar" class="secondary-button">
+            Publicar mi negocio
+          </a>
+
+        </div>
+
+        <div class="hero-stats">
+
+          <div>
+            <strong>LOCAL</strong>
+            <span>Hecho en Zihua</span>
+          </div>
+
+          <div>
+            <strong>DIRECTO</strong>
+            <span>Contacto por WhatsApp</span>
+          </div>
+
+          <div>
+            <strong>FÁCIL</strong>
+            <span>Todo en un lugar</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="hero-scroll">
+        <span></span>
+        Desliza para explorar
+      </div>
+
+    </section>
+
+    <!-- =====================================
+         BARRA INFORMATIVA
+    ====================================== -->
+
+    <section class="trust-strip reveal">
+
+      <div class="container trust-content">
+
+        <span>✦ Servicios locales</span>
+        <span>✦ Contacto directo</span>
+        <span>✦ Zihuatanejo e Ixtapa</span>
+        <span>✦ Fácil y rápido</span>
+
+      </div>
+
+    </section>
+
+    <!-- =====================================
+         DIRECTORIO DE NEGOCIOS
+    ====================================== -->
+
+    <section
+      class="directory-section section-padding"
+      id="directorio"
+    >
+
+      <div class="container">
+
+        <div class="section-heading reveal">
+
+          <span class="eyebrow">
+            ENCUENTRA LO QUE BUSCAS
+          </span>
+
+          <h2>Explora el directorio</h2>
+
+          <p>
+            Negocios y servicios de la zona, reunidos en un solo lugar.
+          </p>
+
+        </div>
+
+        <!-- BUSCADOR -->
+
+        <div class="search-panel reveal">
+
+          <span class="search-icon">⌕</span>
+
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="¿Qué servicio estás buscando?"
+            autocomplete="off"
+            aria-label="Buscar negocios y servicios"
+          >
+
+          <span class="search-hint">Buscar</span>
+
+        </div>
+
+        <!-- FILTROS AUTOMÁTICOS -->
+
+        <div class="filter-container reveal">
+
+          <div
+            class="filter-list"
+            id="filterList"
+            aria-label="Filtrar negocios por categoría"
+          >
+
+            <!--
+              Las categorías se generan automáticamente
+              desde negocios/catalogo.js mediante app.js.
+            -->
+
+            <button
+              type="button"
+              class="filter-button active"
+              data-category="todos"
+            >
+              Todos
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- RESULTADOS -->
+
+        <div class="results-header">
+
+          <div>
+
+            <h3>Servicios disponibles</h3>
+
+            <p id="resultsCount">
+              Cargando servicios...
+            </p>
+
+          </div>
+
+          <span class="results-indicator">
+            <span></span>
+            Directorio
+          </span>
+
+        </div>
+
+        <!-- AVISO -->
+
+        <p class="directory-disclaimer">
+          La información de cada negocio es proporcionada por sus responsables.
+          Verifica disponibilidad, precios y condiciones directamente con el establecimiento.
+        </p>
+
+        <!--
+          AQUÍ SE CREAN AUTOMÁTICAMENTE
+          LAS TARJETAS DE TODOS LOS NEGOCIOS.
+        -->
+
+        <div
+          class="service-grid"
+          id="serviceGrid"
+        ></div>
+
+        <!-- ESTADO SIN RESULTADOS -->
+
+        <div
+          class="empty-state"
+          id="emptyState"
+          hidden
+        >
+
+          <div class="empty-icon">⌕</div>
+
+          <h3>No encontramos resultados</h3>
+
+          <p>
+            Intenta con otra palabra o categoría.
+          </p>
+
+          <button
+            id="clearSearch"
+            type="button"
+          >
+            Limpiar búsqueda
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =====================================
+         CÓMO FUNCIONA
+    ====================================== -->
+
+    <section
+      class="how-section section-padding"
+      id="como-funciona"
+    >
+
+      <div class="container">
+
+        <div class="section-heading reveal">
+
+          <span class="eyebrow">ASÍ DE FÁCIL</span>
+
+          <h2>Conecta en tres pasos</h2>
+
+          <p>
+            Encuentra, elige y contacta directamente.
+          </p>
+
+        </div>
+
+        <div class="steps-grid">
+
+          <article class="step-card reveal reveal-delay-1">
+
+            <span class="step-number">01</span>
+
+            <div class="step-icon">⌕</div>
+
+            <h3>Busca</h3>
+
+            <p>
+              Explora categorías y encuentra el servicio que necesitas.
+            </p>
+
+          </article>
+
+          <article class="step-card reveal reveal-delay-2">
+
+            <span class="step-number">02</span>
+
+            <div class="step-icon">◇</div>
+
+            <h3>Elige</h3>
+
+            <p>
+              Revisa la información de los negocios y sus servicios.
+            </p>
+
+          </article>
+
+          <article class="step-card reveal reveal-delay-3">
+
+            <span class="step-number">03</span>
+
+            <div class="step-icon">↗</div>
+
+            <h3>Contacta</h3>
+
+            <p>
+              Comunícate directamente por WhatsApp con el proveedor.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =====================================
+         ANUNCIAR NEGOCIO
+    ====================================== -->
+
+    <section
+      class="advertise-section section-padding"
+      id="anunciar"
+    >
+
+      <div class="container">
+
+        <div class="advertise-card reveal">
+
+          <div class="advertise-content">
+
+            <span class="eyebrow">
+              PARA NEGOCIOS LOCALES
+            </span>
+
+            <h2>
+              Haz que más personas encuentren tu negocio.
+            </h2>
+
+            <p>
+              Promociona tus servicios en Conecta Zihua & Ixtapa
+              y permite que nuevos clientes te contacten directamente.
+            </p>
+
+            <div class="advertise-price">
+
+              <strong>$200</strong>
+
+              <span>MXN / mes</span>
+
+            </div>
+
+            <a
+              href="#"
+              class="primary-button"
+              id="advertiseButton"
+            >
+              Quiero anunciar mi negocio <span>→</span>
+            </a>
+
+          </div>
+
+          <div class="advertise-decoration">
+
+            <div class="decoration-circle circle-one"></div>
+
+            <div class="decoration-circle circle-two"></div>
+
+            <div class="decoration-card">
+
+              <span>✦</span>
+
+              <strong>Tu negocio</strong>
+
+              <small>Más visibilidad local</small>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =====================================
+       PIE DE PÁGINA
+  ====================================== -->
+
+  <footer class="site-footer">
+
+    <div class="container footer-content">
+
+      <div>
+
+        <a href="#" class="brand footer-brand">
+
+          <span class="brand-icon">C</span>
+
+          <span>Conecta <strong>Zihua</strong></span>
+
+        </a>
+
+        <p>
+          Conectando personas y negocios locales.
+        </p>
+
+      </div>
+
+      <div class="footer-right">
+
+        <span>Zihuatanejo & Ixtapa, Guerrero</span>
+
+        <span>
+          © <span id="currentYear"></span> Conecta Zihua.
+        </span>
+
+        <nav
+          class="legal-footer-links"
+          aria-label="Información legal"
+        >
+
+          <a href="legal.html#privacidad">Privacidad</a>
+
+          <a href="legal.html#terminos">Términos</a>
+
+          <a href="legal.html#cancelaciones">Cancelaciones</a>
+
+          <a href="legal.html#cookies">Cookies</a>
+
+        </nav>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- =====================================
+       BOTÓN FLOTANTE
+  ====================================== -->
+
+  <a
+    href="#anunciar"
+    class="floating-cta"
+  >
+    <span>+</span>
+    Anuncia tu negocio
+  </a>
+  <!-- Cargar primero la lista de negocios y luego el sistema principal -->
+  <script src="negocios/lista.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
